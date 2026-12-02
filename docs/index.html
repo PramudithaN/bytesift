@@ -280,11 +280,13 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      #chips-flight-layer,
-      #workflow-mouse-cursor {
-        display: none !important;
+      #chaos-pile,
+      #organize-arrow {
+        opacity: 1 !important;
       }
-      #organized-success-view,
+      .floating-folder,
+      .floating-callout,
+      .org-row,
       #live-view-table {
         opacity: 1 !important;
         transform: none !important;
@@ -773,142 +775,352 @@
   <!-- ========================================================================= -->
   <div id="interactive-demo" class="relative z-20">
     
-    <!-- Pinned Scattered Files Runway -->
-    <div id="scatter-runway" class="relative h-[220vh] z-20">
+    <!-- Pinned Pile-to-Organized Scroll Runway -->
+    <div id="scatter-runway" class="relative h-[240vh] z-20">
       
-      <div id="scatter-pinned-stage" class="sticky top-0 h-screen w-full flex flex-col justify-center items-center gap-4 sm:gap-6 px-4 sm:px-6 py-6 sm:py-8 overflow-hidden bg-white dark:bg-[#000000] border-b border-black/[0.06] dark:border-white/[0.08] transition-colors duration-300">
+      <div id="scatter-pinned-stage" class="sticky top-0 h-screen w-full flex flex-col justify-center items-center gap-3 sm:gap-6 px-4 sm:px-6 py-6 sm:py-8 overflow-hidden bg-[#f5f5f7] dark:bg-[#000000] border-b border-black/[0.06] dark:border-white/[0.08] transition-colors duration-300">
         
         <!-- Header -->
-        <div class="max-w-3xl mx-auto w-full text-center space-y-2 z-20">
+        <div class="max-w-3xl mx-auto w-full text-center space-y-1.5 sm:space-y-2 z-20">
           <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">
             Watch your files sort themselves
           </h2>
           <p class="text-xs sm:text-sm text-[#86868b] dark:text-[#a1a1a6]">
-            Scroll down to watch scattered files glide into destination folders.
+            Scroll down to watch a messy pile organize into structured folders.
           </p>
         </div>
 
-        <!-- Scattered Arena -->
-        <div id="scatter-arena" class="relative w-full max-w-5xl mx-auto z-10 flex flex-col justify-end pb-2 sm:pb-3 h-[460px] sm:h-[400px]">
+        <!-- Visual Arena: Left Pile -> Arrow -> Right Organized Window -->
+        <div id="scatter-arena" class="relative w-full max-w-5xl mx-auto z-10 flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-10 lg:gap-14 py-2">
           
-          <!-- 4 Folders -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 z-20">
-            <div id="target-folder-docs" class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-[#161618] border border-black/[0.04] dark:border-white/[0.08] text-center space-y-1">
-              <div class="text-lg">📁</div>
-              <div class="text-xs font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">Documents</div>
-              <div id="counter-docs" class="text-[10px] text-[#86868b] dark:text-[#a1a1a6] font-mono">0 files</div>
-            </div>
-            <div id="target-folder-imgs" class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-[#161618] border border-black/[0.04] dark:border-white/[0.08] text-center space-y-1">
-              <div class="text-lg">📁</div>
-              <div class="text-xs font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">Images</div>
-              <div id="counter-imgs" class="text-[10px] text-[#86868b] dark:text-[#a1a1a6] font-mono">0 files</div>
-            </div>
-            <div id="target-folder-code" class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-[#161618] border border-black/[0.04] dark:border-white/[0.08] text-center space-y-1">
-              <div class="text-lg">📁</div>
-              <div class="text-xs font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">Code</div>
-              <div id="counter-code" class="text-[10px] text-[#86868b] dark:text-[#a1a1a6] font-mono">0 files</div>
-            </div>
-            <div id="target-folder-dups" class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-center space-y-1">
-              <div class="text-lg">📁</div>
-              <div class="text-xs font-bold text-emerald-900 dark:text-emerald-300">Duplicates</div>
-              <div id="counter-dups" class="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono">0 files</div>
-            </div>
-          </div>
-
-          <!-- Success State -->
-          <div id="organized-success-view" class="absolute inset-x-0 top-10 sm:top-14 mx-auto max-w-md px-4 flex flex-col items-center justify-center text-center z-10 pointer-events-none opacity-0">
-            <div class="p-6 rounded-3xl bg-white dark:bg-[#161618] border border-black/[0.08] dark:border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] w-full space-y-3">
-              <div class="w-10 h-10 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 font-bold text-lg mx-auto flex items-center justify-center">
-                ✓
-              </div>
-              <h3 class="text-xl font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">All files organized</h3>
-              <p class="text-xs text-[#86868b] dark:text-[#a1a1a6]">
-                Separated cleanly by type, duplicates safely isolated.
-              </p>
-            </div>
-          </div>
-
-          <!-- 10 File Chips -->
-          <div id="chips-flight-layer" class="absolute inset-0 pointer-events-none">
+          <!-- LEFT: CHAOTIC FILE PILE (papers, dark cards, silver paperclips, colorful padlocks) -->
+          <div id="chaos-pile-wrap" class="relative w-[240px] h-[230px] sm:w-[290px] sm:h-[270px] flex-shrink-0 flex items-center justify-center">
             
-            <div id="chip-1" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">📄</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">README.md</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">Markdown &bull; 7.3 KB</div>
+            <!-- Empty/Resolved subtle state shown once pile empties -->
+            <div id="pile-empty-badge" class="absolute inset-0 flex flex-col items-center justify-center text-center opacity-0 pointer-events-none">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-lg font-bold mb-2">✓</div>
+              <span class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">Pile Cleared</span>
+              <span class="text-[11px] text-[#86868b] dark:text-[#a1a1a6]">Every item sorted</span>
+            </div>
+
+            <div id="chaos-pile" class="relative w-full h-full">
+              <!-- Base white paper sheets -->
+              <div class="pile-item absolute left-[38px] top-[28px] w-[108px] h-[132px] bg-white rounded-[4px] border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.12)] -rotate-[24deg]" data-dx="240" data-dy="-20">
+                <div class="p-3 space-y-1.5 opacity-30"><div class="h-1 w-10 bg-gray-400 rounded"></div><div class="h-1 w-14 bg-gray-300 rounded"></div><div class="h-1 w-8 bg-gray-300 rounded"></div></div>
+              </div>
+              <div class="pile-item absolute left-[112px] top-[22px] w-[104px] h-[128px] bg-[#fafafa] rounded-[4px] border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.11)] rotate-[18deg]" data-dx="210" data-dy="-10">
+                <div class="p-3 space-y-1.5 opacity-25"><div class="h-1 w-12 bg-gray-400 rounded"></div><div class="h-1 w-9 bg-gray-300 rounded"></div></div>
+              </div>
+              <div class="pile-item absolute left-[24px] top-[92px] w-[112px] h-[88px] bg-[#f8f9fa] rounded-[4px] border border-black/[0.06] shadow-[0_8px_18px_rgba(0,0,0,0.12)] -rotate-[12deg]" data-dx="250" data-dy="15"></div>
+              <div class="pile-item absolute left-[128px] top-[102px] w-[106px] h-[116px] bg-white rounded-[4px] border border-black/[0.06] shadow-[0_10px_22px_rgba(0,0,0,0.14)] rotate-[32deg]" data-dx="200" data-dy="20"></div>
+              <div class="pile-item absolute left-[72px] top-[130px] w-[100px] h-[95px] bg-[#fef3c7] rounded-[4px] border border-amber-300/40 shadow-[0_8px_18px_rgba(0,0,0,0.12)] rotate-[14deg]" data-dx="220" data-dy="30"></div>
+
+              <!-- Dark charcoal rectangular cards/blocks -->
+              <div class="pile-item absolute left-[64px] top-[22px] w-[78px] h-[52px] rounded-[6px] bg-gradient-to-br from-[#27272a] to-[#09090b] shadow-[0_12px_24px_rgba(0,0,0,0.28)] ring-1 ring-white/10 -rotate-[18deg]" data-dx="235" data-dy="-25"></div>
+              <div class="pile-item absolute left-[156px] top-[44px] w-[54px] h-[72px] rounded-[6px] bg-gradient-to-br from-[#1f2937] to-[#09090b] shadow-[0_12px_24px_rgba(0,0,0,0.26)] ring-1 ring-white/10 rotate-[8deg]" data-dx="195" data-dy="-5"></div>
+              <div class="pile-item absolute left-[34px] top-[68px] w-[68px] h-[44px] rounded-[6px] bg-gradient-to-br from-[#27272a] to-[#111827] shadow-[0_10px_20px_rgba(0,0,0,0.25)] ring-1 ring-white/10 -rotate-[38deg]" data-dx="245" data-dy="0"></div>
+              <div class="pile-item absolute left-[128px] top-[56px] w-[42px] h-[46px] rounded-[5px] bg-gradient-to-br from-[#18181b] to-[#09090b] shadow-[0_10px_20px_rgba(0,0,0,0.28)] ring-1 ring-white/10 rotate-[24deg]" data-dx="210" data-dy="5"></div>
+              <div class="pile-item absolute left-[58px] top-[168px] w-[62px] h-[40px] rounded-[6px] bg-gradient-to-br from-[#27272a] to-[#09090b] shadow-[0_10px_20px_rgba(0,0,0,0.26)] ring-1 ring-white/10 rotate-[22deg]" data-dx="230" data-dy="35"></div>
+
+              <!-- Mid-layer crisp white paper cards -->
+              <div class="pile-item absolute left-[78px] top-[74px] w-[86px] h-[100px] bg-white rounded-[4px] border border-black/[0.07] shadow-[0_10px_24px_rgba(0,0,0,0.14)] -rotate-[8deg]" data-dx="225" data-dy="0">
+                <div class="p-2.5 space-y-1.5 opacity-35"><div class="h-1 w-9 bg-gray-500 rounded"></div><div class="h-1 w-12 bg-gray-400 rounded"></div><div class="h-1 w-7 bg-gray-400 rounded"></div></div>
+              </div>
+              <div class="pile-item absolute left-[105px] top-[88px] w-[82px] h-[94px] bg-[#fcfcfd] rounded-[4px] border border-black/[0.07] shadow-[0_12px_24px_rgba(0,0,0,0.15)] rotate-[26deg]" data-dx="205" data-dy="12"></div>
+              <div class="pile-item absolute left-[56px] top-[116px] w-[84px] h-[72px] bg-white rounded-[4px] border border-black/[0.07] shadow-[0_10px_20px_rgba(0,0,0,0.13)] -rotate-[22deg]" data-dx="235" data-dy="22"></div>
+              <div class="pile-item absolute left-[122px] top-[132px] w-[78px] h-[68px] bg-white rounded-[4px] border border-black/[0.07] shadow-[0_10px_22px_rgba(0,0,0,0.15)] rotate-[12deg]" data-dx="190" data-dy="28"></div>
+
+              <!-- Tangled 3D Silver Paperclips (SVG) -->
+              <svg class="pile-item absolute left-[42px] top-[52px] w-9 h-9 drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)] -rotate-[32deg]" viewBox="0 0 36 36" fill="none" data-dx="240" data-dy="-15">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="pile-item absolute left-[146px] top-[24px] w-9 h-9 drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)] rotate-[45deg]" viewBox="0 0 36 36" fill="none" data-dx="200" data-dy="-22">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="pile-item absolute left-[22px] top-[146px] w-9 h-9 drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)] rotate-[62deg]" viewBox="0 0 36 36" fill="none" data-dx="250" data-dy="24">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="pile-item absolute left-[92px] top-[44px] w-10 h-10 drop-shadow-[0_4px_6px_rgba(0,0,0,0.26)] rotate-[18deg]" viewBox="0 0 36 36" fill="none" data-dx="220" data-dy="-12">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="pile-item absolute left-[188px] top-[98px] w-9 h-9 drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)] -rotate-[18deg]" viewBox="0 0 36 36" fill="none" data-dx="180" data-dy="10">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="pile-item absolute left-[138px] top-[168px] w-9 h-9 drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)] rotate-[38deg]" viewBox="0 0 36 36" fill="none" data-dx="200" data-dy="32">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="pile-item absolute left-[62px] top-[94px] w-9 h-9 drop-shadow-[0_3px_5px_rgba(0,0,0,0.22)] -rotate-[55deg]" viewBox="0 0 36 36" fill="none" data-dx="235" data-dy="6">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="pile-item absolute left-[168px] top-[140px] w-8 h-8 drop-shadow-[0_3px_5px_rgba(0,0,0,0.25)] -rotate-[25deg]" viewBox="0 0 36 36" fill="none" data-dx="185" data-dy="22">
+                <path d="M12 24V11a6 6 0 0 1 12 0v13a4 4 0 0 1-8 0V12.5a2 2 0 0 1 4 0V22" stroke="url(#clipGrad)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+
+              <!-- Colorful 3D Mini Padlocks / Tags (Blue, Orange, Red-Orange, Cyan, Silver) -->
+              <!-- Sky Blue Padlock -->
+              <svg class="pile-item absolute left-[84px] top-[72px] w-9 h-10 drop-shadow-[0_6px_10px_rgba(14,165,233,0.35)] -rotate-[18deg]" viewBox="0 0 36 42" fill="none" data-dx="230" data-dy="-8">
+                <path d="M11 18V12a7 7 0 0 1 14 0v6" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="6" y="17" width="24" height="20" rx="5" fill="#38bdf8"/>
+                <rect x="6" y="17" width="24" height="10" rx="4" fill="#7dd3fc" fill-opacity="0.35"/>
+                <circle cx="18" cy="27" r="2.2" fill="#0369a1"/>
+              </svg>
+              <!-- Vibrant Orange Padlock (top center) -->
+              <svg class="pile-item absolute left-[128px] top-[70px] w-9 h-10 drop-shadow-[0_6px_10px_rgba(249,115,22,0.35)] rotate-[26deg]" viewBox="0 0 36 42" fill="none" data-dx="205" data-dy="-10">
+                <path d="M11 18V12a7 7 0 0 1 14 0v6" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="6" y="17" width="24" height="20" rx="5" fill="#fb923c"/>
+                <rect x="6" y="17" width="24" height="10" rx="4" fill="#fdba74" fill-opacity="0.35"/>
+                <circle cx="18" cy="27" r="2.2" fill="#9a3412"/>
+              </svg>
+              <!-- Bright Orange Padlock (center) -->
+              <svg class="pile-item absolute left-[112px] top-[96px] w-9 h-10 drop-shadow-[0_6px_10px_rgba(234,88,12,0.35)] -rotate-[14deg]" viewBox="0 0 36 42" fill="none" data-dx="215" data-dy="6">
+                <path d="M11 18V12a7 7 0 0 1 14 0v6" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="6" y="17" width="24" height="20" rx="5" fill="#f97316"/>
+                <circle cx="18" cy="27" r="2.2" fill="#7c2d12"/>
+              </svg>
+              <!-- Red-Orange Padlock (left) -->
+              <svg class="pile-item absolute left-[52px] top-[102px] w-8 h-9 drop-shadow-[0_6px_10px_rgba(239,68,68,0.35)] -rotate-[24deg]" viewBox="0 0 36 42" fill="none" data-dx="245" data-dy="8">
+                <path d="M11 18V12a7 7 0 0 1 14 0v6" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="6" y="17" width="24" height="20" rx="5" fill="#ef4444"/>
+                <circle cx="18" cy="27" r="2.2" fill="#7f1d1d"/>
+              </svg>
+              <!-- Metallic Grey Padlock (mid-right) -->
+              <svg class="pile-item absolute left-[150px] top-[86px] w-9 h-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.22)] rotate-[12deg]" viewBox="0 0 36 42" fill="none" data-dx="195" data-dy="2">
+                <path d="M11 18V12a7 7 0 0 1 14 0v6" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="6" y="17" width="24" height="20" rx="5" fill="#cbd5e1"/>
+                <circle cx="18" cy="27" r="2.2" fill="#475569"/>
+              </svg>
+              <!-- Bright Blue Padlock (bottom-right) -->
+              <svg class="pile-item absolute left-[172px] top-[148px] w-8 h-9 drop-shadow-[0_6px_10px_rgba(14,165,233,0.35)] rotate-[18deg]" viewBox="0 0 36 42" fill="none" data-dx="180" data-dy="26">
+                <path d="M11 18V12a7 7 0 0 1 14 0v6" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="6" y="17" width="24" height="20" rx="5" fill="#0ea5e9"/>
+                <circle cx="18" cy="27" r="2.2" fill="#0c4a6e"/>
+              </svg>
+              <!-- Light Cyan Padlock (bottom-center-right) -->
+              <svg class="pile-item absolute left-[156px] top-[168px] w-7 h-8 drop-shadow-[0_5px_8px_rgba(56,189,248,0.3)] -rotate-[12deg]" viewBox="0 0 36 42" fill="none" data-dx="190" data-dy="32">
+                <path d="M11 18V12a7 7 0 0 1 14 0v6" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="6" y="17" width="24" height="20" rx="5" fill="#7dd3fc"/>
+                <circle cx="18" cy="27" r="2.2" fill="#0284c7"/>
+              </svg>
+
+              <!-- Shared metallic gradient definition -->
+              <svg width="0" height="0" class="absolute">
+                <defs>
+                  <linearGradient id="clipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="45%" stop-color="#94a3b8"/>
+                    <stop offset="75%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#64748b"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <!-- CENTER: GRADIENT ARROW -->
+          <div id="organize-arrow" class="flex-shrink-0 flex items-center justify-center my-1 md:my-0">
+            <svg class="w-12 h-9 md:w-16 md:h-11 rotate-90 md:rotate-0" viewBox="0 0 64 40" fill="none">
+              <defs>
+                <linearGradient id="arrowGrad" x1="0" y1="20" x2="64" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#d4d4d8"/>
+                  <stop offset="100%" stop-color="#4b5563"/>
+                </linearGradient>
+              </defs>
+              <path d="M4 15H38V7L60 20L38 33V25H4V15Z" fill="url(#arrowGrad)"/>
+            </svg>
+          </div>
+
+          <!-- RIGHT: ORGANIZED UI WINDOW + FLOATING 3D FOLDERS & MICRO-CARDS -->
+          <div id="organized-window-wrap" class="relative w-[270px] sm:w-[310px] md:w-[325px] flex-shrink-0">
+            
+            <!-- Main Rounded UI Window -->
+            <div id="organized-window" class="relative bg-white dark:bg-[#161618] rounded-[18px] border border-black/[0.08] dark:border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.10)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)] overflow-hidden">
+              
+              <!-- Top Status Bar -->
+              <div class="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between border-b border-gray-100 dark:border-white/[0.06]">
+                <div class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#ef4444]"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+                  <span class="ml-1 w-2 h-2 rounded-sm bg-gray-200 dark:bg-white/10"></span>
+                </div>
+                <div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+                  <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="currentColor"><path d="M1 12h2v3H1v-3zm4-3h2v6H5V9zm4-3h2v9H9V6zm4-4h2v13h-2V2z"/></svg>
+                  <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-3.5-2.2a5 5 0 0 1 7 0l1.1-1.1a6.5 6.5 0 0 0-9.2 0l1.1 1.1z"/></svg>
+                  <div class="w-4 h-2 rounded-[2px] border border-gray-400 p-[1px] flex items-center"><div class="w-2.5 h-full bg-gray-700 dark:bg-gray-300 rounded-[1px]"></div></div>
+                </div>
+              </div>
+
+              <!-- Navigation Header -->
+              <div class="px-3.5 py-2 flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-[#1d1d1f] dark:text-[#f5f5f7]">
+                  <svg class="w-3 h-3 text-gray-500" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="text-[11px] font-semibold tracking-tight">Sorted</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="relative">
+                    <svg class="w-3.5 h-3.5 text-gray-500 dark:text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+                    <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                  </div>
+                  <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 border border-white shadow-xs"></div>
+                </div>
+              </div>
+
+              <!-- Subheader Tabs -->
+              <div class="px-3.5 pb-1.5 flex items-center justify-between text-[9px] text-gray-400 dark:text-gray-500 border-b border-gray-100 dark:border-white/[0.06]">
+                <div class="flex items-center gap-3">
+                  <span class="font-semibold text-gray-700 dark:text-gray-300">Documents</span>
+                  <span>Sorted Folders</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-4 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                  <span class="w-2 h-2 rounded-full border border-gray-300 dark:border-white/20"></span>
+                </div>
+              </div>
+
+              <!-- 7 Organized Rows -->
+              <div class="divide-y divide-gray-100 dark:divide-white/[0.05] text-[10px]">
+                <div class="org-row px-3.5 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-[8px]">📄</span>
+                    <span class="font-medium text-gray-700 dark:text-gray-200">Documents</span>
+                    <span class="w-10 h-1.5 rounded-full bg-gray-100 dark:bg-white/10"></span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-sm border border-gray-200 dark:border-white/15"></span>
+                </div>
+                <div class="org-row px-3.5 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-orange-50 dark:bg-orange-950/60 text-orange-500 flex items-center justify-center text-[8px]">🖼️</span>
+                    <span class="font-medium text-gray-700 dark:text-gray-200">Images</span>
+                    <span class="w-14 h-1.5 rounded-full bg-gray-100 dark:bg-white/10"></span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-sm border border-gray-200 dark:border-white/15"></span>
+                </div>
+                <div class="org-row px-3.5 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-gray-100 dark:bg-white/10 text-gray-500 flex items-center justify-center text-[8px]">💻</span>
+                    <span class="font-medium text-gray-700 dark:text-gray-200">Code</span>
+                    <span class="w-12 h-1.5 rounded-full bg-gray-100 dark:bg-white/10"></span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-sm border border-gray-200 dark:border-white/15"></span>
+                </div>
+                <div class="org-row px-3.5 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-gray-100 dark:bg-white/10 text-gray-500 flex items-center justify-center text-[8px]">📦</span>
+                    <span class="font-medium text-gray-700 dark:text-gray-200">Archives</span>
+                    <span class="w-16 h-1.5 rounded-full bg-gray-100 dark:bg-white/10"></span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-sm border border-gray-200 dark:border-white/15"></span>
+                </div>
+                <div class="org-row px-3.5 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center text-[8px]">⚡</span>
+                    <span class="font-medium text-gray-700 dark:text-gray-200">Installers</span>
+                    <span class="w-11 h-1.5 rounded-full bg-gray-100 dark:bg-white/10"></span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-sm border border-gray-200 dark:border-white/15"></span>
+                </div>
+                <div class="org-row px-3.5 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-[8px]">✓</span>
+                    <span class="font-medium text-gray-700 dark:text-gray-200">Duplicates</span>
+                    <span class="w-9 h-1.5 rounded-full bg-gray-100 dark:bg-white/10"></span>
+                  </div>
+                  <span class="text-gray-300 dark:text-gray-600 text-[9px]">▾</span>
+                </div>
+                <div class="org-row px-3.5 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-gray-100 dark:bg-white/10 text-gray-500 flex items-center justify-center text-[8px]">⚙️</span>
+                    <span class="font-medium text-gray-700 dark:text-gray-200">Configs</span>
+                    <span class="w-12 h-1.5 rounded-full bg-gray-100 dark:bg-white/10"></span>
+                  </div>
+                  <span class="text-gray-300 dark:text-gray-600 text-[9px]">▾</span>
+                </div>
+              </div>
+
+              <!-- Bottom Bar -->
+              <div class="px-3.5 py-2.5 bg-[#fafafa] dark:bg-[#1c1c1e] border-t border-gray-100 dark:border-white/[0.06] flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 flex-1">
+                  <svg class="w-3.5 h-3.5 text-gray-400 flex-shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9.5L10 3l7 6.5V17a1 1 0 01-1 1h-4v-4H8v4H4a1 1 0 01-1-1V9.5z" stroke-linejoin="round"/></svg>
+                  <div class="h-1.5 flex-1 max-w-[90px] rounded-full bg-gray-200 dark:bg-white/15"></div>
+                </div>
+                <span class="px-3 py-1 rounded-md bg-[#2563eb] text-white text-[9px] font-semibold shadow-sm">Organized</span>
               </div>
             </div>
 
-            <div id="chip-2" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">🖼️</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">icon_light.png</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">PNG Image &bull; 7.3 KB</div>
+            <!-- FLOATING 3D COLORED FOLDERS (exact positions matching the image) -->
+            <!-- 1. Top-Left Blue Folder -->
+            <svg class="floating-folder absolute -left-6 sm:-left-9 top-9 w-16 h-13 sm:w-[74px] sm:h-[58px] drop-shadow-[0_12px_20px_rgba(37,99,235,0.28)] z-20" viewBox="0 0 80 62" fill="none">
+              <path d="M4 10C4 6.686 6.686 4 10 4H28L34 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#1d4ed8"/>
+              <rect x="4" y="15" width="72" height="43" rx="6" fill="#3b82f6"/>
+              <path d="M4 21C4 17.686 6.686 15 10 15H70C73.314 15 76 17.686 76 21V23H4V21Z" fill="#60a5fa" fill-opacity="0.35"/>
+            </svg>
+
+            <!-- 2. Top-Right Orange Folder -->
+            <svg class="floating-folder absolute right-2 sm:right-3 top-10 w-16 h-13 sm:w-[74px] sm:h-[58px] drop-shadow-[0_12px_20px_rgba(249,115,22,0.26)] z-20" viewBox="0 0 80 62" fill="none">
+              <path d="M4 10C4 6.686 6.686 4 10 4H28L34 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#ea580c"/>
+              <rect x="4" y="15" width="72" height="43" rx="6" fill="#fb923c"/>
+              <path d="M4 21C4 17.686 6.686 15 10 15H70C73.314 15 76 17.686 76 21V23H4V21Z" fill="#fdba74" fill-opacity="0.4"/>
+            </svg>
+
+            <!-- 3. Upper-Middle Orange Folder -->
+            <svg class="floating-folder absolute left-6 sm:left-8 top-[86px] sm:top-[92px] w-16 h-13 sm:w-[74px] sm:h-[58px] drop-shadow-[0_14px_22px_rgba(249,115,22,0.28)] z-30" viewBox="0 0 80 62" fill="none">
+              <path d="M4 10C4 6.686 6.686 4 10 4H28L34 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#ea580c"/>
+              <rect x="4" y="15" width="72" height="43" rx="6" fill="#f97316"/>
+              <path d="M4 21C4 17.686 6.686 15 10 15H70C73.314 15 76 17.686 76 21V23H4V21Z" fill="#fdba74" fill-opacity="0.35"/>
+            </svg>
+
+            <!-- 4. Lower-Left Orange Folder -->
+            <svg class="floating-folder absolute -left-2 sm:-left-3 bottom-[72px] sm:bottom-[80px] w-14 h-11 sm:w-[66px] sm:h-[52px] drop-shadow-[0_12px_20px_rgba(249,115,22,0.24)] z-20" viewBox="0 0 80 62" fill="none">
+              <path d="M4 10C4 6.686 6.686 4 10 4H28L34 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#ea580c"/>
+              <rect x="4" y="15" width="72" height="43" rx="6" fill="#fb923c"/>
+            </svg>
+
+            <!-- 5. Bottom-Left Blue Folder -->
+            <svg class="floating-folder absolute -left-1 sm:left-0 bottom-7 sm:bottom-8 w-16 h-13 sm:w-[74px] sm:h-[58px] drop-shadow-[0_14px_24px_rgba(37,99,235,0.3)] z-30" viewBox="0 0 80 62" fill="none">
+              <path d="M4 10C4 6.686 6.686 4 10 4H28L34 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#1d4ed8"/>
+              <rect x="4" y="15" width="72" height="43" rx="6" fill="#3b82f6"/>
+              <path d="M4 21C4 17.686 6.686 15 10 15H70C73.314 15 76 17.686 76 21V23H4V21Z" fill="#93c5fd" fill-opacity="0.35"/>
+            </svg>
+
+            <!-- 6. Lower-Right Periwinkle / Light-Blue Folder -->
+            <svg class="floating-folder absolute right-8 sm:right-11 bottom-[56px] sm:bottom-[64px] w-16 h-13 sm:w-[72px] sm:h-[56px] drop-shadow-[0_12px_20px_rgba(147,197,253,0.45)] z-20" viewBox="0 0 80 62" fill="none">
+              <path d="M4 10C4 6.686 6.686 4 10 4H28L34 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#93c5fd"/>
+              <rect x="4" y="15" width="72" height="43" rx="6" fill="#bfdbfe"/>
+            </svg>
+
+            <!-- 7. Bottom-Right Golden Yellow Folder -->
+            <svg class="floating-folder absolute -right-5 sm:-right-8 bottom-9 sm:bottom-10 w-16 h-13 sm:w-[76px] sm:h-[60px] drop-shadow-[0_14px_24px_rgba(250,204,21,0.32)] z-30" viewBox="0 0 80 62" fill="none">
+              <path d="M4 10C4 6.686 6.686 4 10 4H28L34 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#eab308"/>
+              <rect x="4" y="15" width="72" height="43" rx="6" fill="#facc15"/>
+              <path d="M4 21C4 17.686 6.686 15 10 15H70C73.314 15 76 17.686 76 21V23H4V21Z" fill="#fef08a" fill-opacity="0.45"/>
+            </svg>
+
+            <!-- FLOATING UI MICRO-CARDS -->
+            <!-- Top-Left White Grid Card -->
+            <div class="floating-callout absolute left-5 sm:left-6 top-[66px] sm:top-[72px] bg-white dark:bg-[#232326] rounded-lg border border-black/[0.06] dark:border-white/[0.1] shadow-[0_8px_20px_rgba(0,0,0,0.12)] px-2 py-1.5 flex items-center gap-2 z-40">
+              <div class="w-4 h-4 rounded bg-blue-50 dark:bg-blue-950/60 grid grid-cols-2 gap-0.5 p-0.5">
+                <span class="bg-blue-600 rounded-[1px]"></span><span class="bg-blue-600 rounded-[1px]"></span>
+                <span class="bg-blue-600 rounded-[1px]"></span><span class="bg-blue-600 rounded-[1px]"></span>
+              </div>
+              <div class="space-y-1">
+                <div class="w-8 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                <div class="w-6 h-1 rounded-full bg-gray-200 dark:bg-gray-700"></div>
               </div>
             </div>
 
-            <div id="chip-3" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">💻</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">classifier.py</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">Python &bull; 4.2 KB</div>
+            <!-- Middle-Right Blue Toast Card -->
+            <div class="floating-callout absolute -right-4 sm:-right-7 top-[130px] sm:top-[142px] bg-[#2563eb] rounded-lg shadow-[0_10px_24px_rgba(37,99,235,0.35)] px-2.5 py-1.5 flex items-center gap-2.5 z-40">
+              <div class="space-y-1">
+                <div class="w-10 h-1 rounded-full bg-white/80"></div>
+                <div class="w-7 h-1 rounded-full bg-white/50"></div>
               </div>
+              <div class="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-white text-[8px]">♥</div>
             </div>
 
-            <div id="chip-4" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">💻</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">organizer.py</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">Python &bull; 7.7 KB</div>
-              </div>
-            </div>
-
-            <div id="chip-5" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">📄</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">release.yml</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">YAML Config &bull; 5.4 KB</div>
-              </div>
-            </div>
-
-            <div id="chip-6" class="absolute p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">👯</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-emerald-900 dark:text-emerald-300 truncate">favicon.png</div>
-                <div class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">Exact Duplicate</div>
-              </div>
-            </div>
-
-            <div id="chip-7" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">💻</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">pyproject.toml</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">TOML Config &bull; 844 B</div>
-              </div>
-            </div>
-
-            <div id="chip-8" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">💻</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">magic_bytes.py</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">Python &bull; 3.6 KB</div>
-              </div>
-            </div>
-
-            <div id="chip-9" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">🖼️</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">icon_dark.ico</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">Icon Asset &bull; 15 KB</div>
-              </div>
-            </div>
-
-            <div id="chip-10" class="absolute p-2.5 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] shadow-md flex items-center space-x-2.5 w-52">
-              <span class="text-sm">📄</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] truncate">LICENSE</div>
-                <div class="text-[10px] text-[#86868b] dark:text-[#a1a1a6]">MIT Text &bull; 1.1 KB</div>
-              </div>
+            <!-- Lower-Middle White Clock Pill -->
+            <div class="floating-callout absolute right-10 sm:right-14 bottom-[96px] sm:bottom-[104px] bg-white dark:bg-[#232326] rounded-lg border border-black/[0.06] dark:border-white/[0.1] shadow-[0_8px_18px_rgba(0,0,0,0.12)] px-2.5 py-1.5 flex items-center gap-1.5 z-30">
+              <span class="w-3 h-3 rounded-full border border-gray-400 flex items-center justify-center text-[7px] text-gray-500">◷</span>
+              <span class="w-10 h-1.5 rounded-full bg-gray-200 dark:bg-gray-700"></span>
             </div>
 
           </div>
@@ -1453,73 +1665,25 @@
       if (bar) bar.style.width = scrolled + '%';
     }, { passive: true });
 
-    // 6. SCATTERED FILES ANIMATION
+    // 6. PILE-TO-ORGANIZED SCROLL ANIMATION
     function setupScatterPinAnimation() {
       if (prefersReducedMotion) return;
 
       const arena = document.getElementById('scatter-arena');
       if (!arena) return;
 
-      const fDocs = document.getElementById('target-folder-docs');
-      const fImgs = document.getElementById('target-folder-imgs');
-      const fCode = document.getElementById('target-folder-code');
-      const fDups = document.getElementById('target-folder-dups');
+      const pileItems = gsap.utils.toArray('#chaos-pile .pile-item');
+      const orgRows = gsap.utils.toArray('#organized-window .org-row');
+      const folders = gsap.utils.toArray('#organized-window-wrap .floating-folder');
+      const callouts = gsap.utils.toArray('#organized-window-wrap .floating-callout');
+      const isMobile = window.innerWidth < 768;
 
-      const arenaWidth = arena.clientWidth || window.innerWidth;
-      const isMobile = arenaWidth < 640;
-
-      const initialScatter = isMobile
-        ? [
-            { id: '#chip-1', x: 8, y: 10, rot: -4 },
-            { id: '#chip-2', x: Math.max(8, arenaWidth - 185), y: 35, rot: 5 },
-            { id: '#chip-3', x: 12, y: 80, rot: -5 },
-            { id: '#chip-4', x: Math.max(8, arenaWidth - 185), y: 120, rot: 4 },
-            { id: '#chip-6', x: Math.max(8, (arenaWidth - 180) / 2), y: 160, rot: -3 },
-            { id: '#chip-5', x: -9999, y: 0, rot: 0, hide: true },
-            { id: '#chip-7', x: -9999, y: 0, rot: 0, hide: true },
-            { id: '#chip-8', x: -9999, y: 0, rot: 0, hide: true },
-            { id: '#chip-9', x: -9999, y: 0, rot: 0, hide: true },
-            { id: '#chip-10', x: -9999, y: 0, rot: 0, hide: true }
-          ]
-        : [
-            { id: '#chip-1', x: 20, y: 15, rot: -8 },
-            { id: '#chip-2', x: 260, y: 5, rot: 7 },
-            { id: '#chip-3', x: 510, y: 25, rot: -6 },
-            { id: '#chip-4', x: 760, y: 10, rot: 8 },
-            { id: '#chip-5', x: 50, y: 85, rot: 6 },
-            { id: '#chip-6', x: 300, y: 95, rot: -9 },
-            { id: '#chip-7', x: 550, y: 80, rot: 7 },
-            { id: '#chip-8', x: 790, y: 105, rot: -8 },
-            { id: '#chip-9', x: 130, y: 155, rot: -5 },
-            { id: '#chip-10', x: 440, y: 165, rot: 9 }
-          ];
-
-      initialScatter.forEach(item => {
-        if (item.hide) {
-          gsap.set(item.id, { display: 'none' });
-        } else {
-          gsap.set(item.id, {
-            display: 'flex',
-            x: item.x,
-            y: item.y,
-            rotation: item.rot,
-            scale: isMobile ? 0.84 : 1,
-            transformOrigin: 'top left'
-          });
-        }
-      });
-
-      gsap.set('#organized-success-view', { opacity: 0, y: 25, scale: 0.95 });
-
-      function getFolderPos(folderEl) {
-        const aRect = arena.getBoundingClientRect();
-        const fRect = folderEl.getBoundingClientRect();
-        const cWidth = isMobile ? 180 : 208;
-        return {
-          x: fRect.left - aRect.left + (fRect.width / 2) - (cWidth / 2),
-          y: fRect.top - aRect.top + 5
-        };
-      }
+      gsap.set('#pile-empty-badge', { opacity: 0, scale: 0.9 });
+      gsap.set('#organize-arrow', { opacity: 0.35, x: isMobile ? 0 : -6, y: isMobile ? -6 : 0 });
+      gsap.set('#organized-window', { opacity: 0.3, scale: 0.96 });
+      gsap.set(orgRows, { opacity: 0.15, x: -8 });
+      gsap.set(folders, { opacity: 0, scale: 0.45, y: 14 });
+      gsap.set(callouts, { opacity: 0, scale: 0.5, y: 10 });
 
       const scatterTL = gsap.timeline({
         scrollTrigger: {
@@ -1527,46 +1691,54 @@
           start: 'top top',
           end: 'bottom bottom',
           scrub: 1.0,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const p = self.progress;
-            const cDocs = document.getElementById('counter-docs');
-            const cImgs = document.getElementById('counter-imgs');
-            const cCode = document.getElementById('counter-code');
-            const cDups = document.getElementById('counter-dups');
-
-            if (p > 0.6) {
-              if (cDocs) cDocs.innerText = '3 files';
-              if (cImgs) cImgs.innerText = '2 files';
-              if (cCode) cCode.innerText = '4 files';
-              if (cDups) cDups.innerText = '1 duplicate';
-            } else {
-              if (cDocs) cDocs.innerText = '0 files';
-              if (cImgs) cImgs.innerText = '0 files';
-              if (cCode) cCode.innerText = '0 files';
-              if (cDups) cDups.innerText = '0 files';
-            }
-          }
+          invalidateOnRefresh: true
         }
       });
 
-      const pDocs = getFolderPos(fDocs);
-      const pImgs = getFolderPos(fImgs);
-      const pCode = getFolderPos(fCode);
-      const pDups = getFolderPos(fDups);
+      // Stream pile items across the arrow into the organized window
+      pileItems.forEach((item, idx) => {
+        const dx = parseFloat(item.getAttribute('data-dx') || '210');
+        const dy = parseFloat(item.getAttribute('data-dy') || '0');
+        const delay = (idx / pileItems.length) * 0.55;
+
+        scatterTL.to(item, {
+          x: isMobile ? (dx - 210) * 0.4 : dx,
+          y: isMobile ? 185 + dy * 0.35 : dy,
+          rotation: 0,
+          scale: 0.35,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power2.inOut'
+        }, delay);
+      });
 
       scatterTL
-        .to('#chip-1', { x: pDocs.x, y: pDocs.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0)
-        .to('#chip-5', { x: pDocs.x, y: pDocs.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.2)
-        .to('#chip-10', { x: pDocs.x, y: pDocs.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.3)
-        .to('#chip-2', { x: pImgs.x, y: pImgs.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.1)
-        .to('#chip-9', { x: pImgs.x, y: pImgs.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.25)
-        .to('#chip-3', { x: pCode.x, y: pCode.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.05)
-        .to('#chip-4', { x: pCode.x, y: pCode.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.15)
-        .to('#chip-7', { x: pCode.x, y: pCode.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.2)
-        .to('#chip-8', { x: pCode.x, y: pCode.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.35)
-        .to('#chip-6', { x: pDups.x, y: pDups.y, rotation: 0, scale: 0.85, opacity: 0.2, duration: 1.5, ease: 'power2.inOut' }, 0.1)
-        .to('#organized-success-view', { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out' }, 1.3);
+        .to('#organize-arrow', { opacity: 1, x: 0, y: 0, duration: 0.35, ease: 'power2.out' }, 0.1)
+        .to('#organized-window', { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 0.25)
+        .to('#pile-empty-badge', { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 0.75)
+        .to(orgRows, {
+          opacity: 1,
+          x: 0,
+          duration: 0.4,
+          stagger: 0.05,
+          ease: 'power2.out'
+        }, 0.42)
+        .to(folders, {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: 'back.out(1.45)'
+        }, 0.55)
+        .to(callouts, {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.45,
+          stagger: 0.08,
+          ease: 'back.out(1.4)'
+        }, 0.75);
     }
 
     // 7. DESKTOP APP WALKTHROUGH
