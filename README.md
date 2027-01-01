@@ -11,10 +11,10 @@ Offline. Deterministic. No AI, no cloud, no telemetry, no dependencies.
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)
-[![Website](https://img.shields.io/badge/Website-GitHub%20Pages-0ea5e9?style=for-the-badge)](https://pramudithan.github.io/bytesift/)
+[![Website](https://img.shields.io/badge/Website-GitHub%20Pages-0ea5e9?style=for-the-badge)](https://bytesift.pramuditha.is-a.dev/)
 
 [**Download**](https://github.com/PramudithaN/bytesift/releases/latest) ·
-[**Website**](https://pramudithan.github.io/bytesift/) ·
+[**Website**](https://bytesift.pramuditha.is-a.dev/) ·
 [**Interactive demo**](#interactive-demo) ·
 [**Quick start**](#quick-start) ·
 [**Security & Trust**](#-security-trust--antivirus-verification)

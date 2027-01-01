@@ -21,8 +21,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://pramudithan.github.io/bytesift/"
-Documentation = "https://pramudithan.github.io/bytesift/"
+Homepage = "https://bytesift.pramuditha.is-a.dev/"
+Documentation = "https://bytesift.pramuditha.is-a.dev/"
 Repository = "https://github.com/PramudithaN/bytesift"
 Issues = "https://github.com/PramudithaN/bytesift/issues"
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pramudithan.github.io/bytesift/sitemap.xml
+Sitemap: https://bytesift.pramuditha.is-a.dev/sitemap.xml

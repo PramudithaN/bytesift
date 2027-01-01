@@ -7,7 +7,7 @@
 #endif
 #define MyAppName "ByteSift"
 #define MyAppPublisher "ByteSift Open Source"
-#define MyAppURL "https://pramudithan.github.io/bytesift/"
+#define MyAppURL "https://bytesift.pramuditha.is-a.dev/"
 #define MyAppExeName "ByteSift.exe"
 
 [Setup]

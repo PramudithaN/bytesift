@@ -173,7 +173,7 @@ def main():
     parser = argparse.ArgumentParser(
         prog="bytesift",
         description="Lightweight, 100% offline file content examiner and organizer.",
-        epilog="Website & Documentation: https://pramudithan.github.io/bytesift/"
+        epilog="Website & Documentation: https://bytesift.pramuditha.is-a.dev/"
     )
     parser.add_argument("-v", "--version", action="version", version=f"ByteSift v{__version__}")
     subparsers = parser.add_subparsers(dest="command", help="Available subcommands")

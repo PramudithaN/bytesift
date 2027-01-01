@@ -304,7 +304,7 @@ class ByteSiftApp:
         # Help Menu
         help_menu = tk.Menu(menubar, tearoff=0)
         help_menu.add_command(label="Check for Updates...", command=self.on_check_updates_manual)
-        help_menu.add_command(label="Visit Website...", command=lambda: webbrowser.open("https://pramudithan.github.io/bytesift/"))
+        help_menu.add_command(label="Visit Website...", command=lambda: webbrowser.open("https://bytesift.pramuditha.is-a.dev/"))
         help_menu.add_separator()
         help_menu.add_command(label="About ByteSift", command=self.on_about)
         menubar.add_cascade(label="Help", menu=help_menu)
@@ -327,7 +327,7 @@ class ByteSiftApp:
             f"ByteSift v{__version__}{update_text}\n\n"
             "Lightweight, 100% offline file content examiner and organizer.\n"
             "Designed for macOS, Windows, and Linux without external dependencies.\n\n"
-            "Official Website & Docs:\nhttps://pramudithan.github.io/bytesift/"
+            "Official Website & Docs:\nhttps://bytesift.pramuditha.is-a.dev/"
         )
 
     def _build_ui(self):
